@@ -1,5 +1,7 @@
 # 📊 Desempeño Comercial 2024–2025 — Andes Retail Group
 
+🌐 **Idioma:** **Español** | [English](README.en.md)
+
 ![Power BI](https://img.shields.io/badge/Power_BI-Desktop-F2C811?style=for-the-badge&logo=powerbi&logoColor=black)
 ![Power Query](https://img.shields.io/badge/ETL-Power_Query-217346?style=for-the-badge&logo=microsoftexcel&logoColor=white)
 ![Data Storytelling](https://img.shields.io/badge/Storytelling-Modelo_SCQA-1B365D?style=for-the-badge)
