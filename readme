@@ -1,0 +1,93 @@
+# 📊 Desempeño Comercial 2024–2025 — Andes Retail Group
+
+![Power BI](https://img.shields.io/badge/Power_BI-Desktop-F2C811?style=for-the-badge&logo=powerbi&logoColor=black)
+![Power Query](https://img.shields.io/badge/ETL-Power_Query-217346?style=for-the-badge&logo=microsoftexcel&logoColor=white)
+![Storytelling](https://img.shields.io/badge/Data_Storytelling-Modelo_SCQA-1B365D?style=for-the-badge)
+![Status](https://img.shields.io/badge/Estado-Completado-0F766E?style=for-the-badge)
+
+Solución integral de **Business Intelligence** desarrollada en **Power BI Desktop** utilizando exclusivamente herramientas nativas de modelado visual y transformación en **Power Query** (sin medidas DAX). El proyecto diagnostica la evolución comercial bienal (2024–2025) de **Andes Retail Group** a través de **5.000 transacciones** en Perú, Chile y Colombia, combinando monitoreo ejecutivo de KPIs, análisis granular multi-criterio y comunicación estratégica mediante el marco **SCQA**.
+
+---
+
+## 🎯 1. Contexto de Negocio y Objetivo
+
+La dirección comercial de **Andes Retail Group** requiere comprender el comportamiento de sus ventas y rentabilidad entre 2024 y 2025 para identificar los factores detrás de la contracción interanual de ingresos y focalizar planes de recuperación por plaza geográfica, temporada, segmento de cliente y línea de producto.
+
+El dashboard responde a dos niveles de toma de decisiones:
+1. **Vista General (`Overview Ejecutivo`):** ¿Cómo evolucionaron los ingresos, la ganancia bruta y el volumen operativo entre 2024 y 2025?
+2. **Vista Detalle (`Análisis Detallado`):** ¿En qué estaciones, categorías de producto, rangos de ticket y regiones geográficas se concentran las caídas y oportunidades de crecimiento?
+
+---
+
+## 🛠️ 2. Preparación de Datos y Transformaciones (Power Query)
+
+A partir de la base transaccional (`Andes_Retail_Group_2024_2025.xlsx`), se ejecutó un flujo de limpieza y enriquecimiento en **Power Query** bajo estándares de integridad de tipos y localización en español (Latinoamérica):
+
+* **Normalización de tipos y formato regional:** Estandarización de `Fecha_Pedido` en formato fecha regional, validación de campos monetarios (`Ingresos`, `Costo`, `Precio_Unitario`) como decimales y conteos (`Unidades_Vendidas`) como enteros.
+* **Ingeniería de atributos sin DAX:**
+  * `Ganancia` *(Columna personalizada · Decimal)*: Cálculo directo del margen bruto por pedido (`[Ingresos] - [Costo]`).
+  * `Nivel_Venta` *(Columna condicional · Texto)*: Segmentación comercial por tamaño de ticket (`Venta Alta` para pedidos $\ge$ USD 1.000; `Venta Baja` para pedidos $<$ USD 1.000).
+  * `Orden_Estacion` *(Columna condicional · Entero)*: Índice cronológico (`Verano = 1`, `Otoño = 2`, `Invierno = 3`, `Primavera = 4`) vinculado mediante *Ordenar por columna* para garantizar la secuencia estacional correcta en los ejes visuales.
+
+---
+
+## 🖥️ 3. Arquitectura Visual del Dashboard
+
+El informe está diseñado en formato panorámico **16:9** bajo una paleta corporativa azul marino (`#1B365D`) y azul cielo (`#0284C7`), priorizando jerarquía tipográfica (`10–13 pt` en ejes y títulos; `28 pt` en KPIs) y lectura libre de ruido visual.
+
+### Página 1: `Overview Ejecutivo`
+* **Segmentador superior:** Selector horizontal de `Año` (`2024` / `2025`) para alternar entre el consolidado bienal y cada ejercicio individual.
+* **Tarjetas KPI:** `Ingresos Totales` (**USD 5,53 M**), `Ganancia Total` (**USD 1,94 M**), `Total de Pedidos` (**5.000**) y `Unidades Vendidas` (**57.601**).
+* **Evolución Mensual de Ingresos:** Gráfico de líneas comparativo (`2024 vs. 2025`) con línea de promedio histórico, evidenciando picos estacionales entre diciembre y febrero y el retroceso de 2025 en los meses de mayor demanda.
+* **Comparativa Geográfica y por Segmento:** Columnas agrupadas por `País` y barras horizontales por `Segmento_Cliente` (`Premium`, `Estándar`, `Económico`).
+
+![Overview Ejecutivo](assets/overview_ejecutivo.png)
+
+### Página 2: `Análisis Detallado`
+* **Barra de segmentación múltiple:** Filtros sincronizados por `Fecha de Pedido` (rango continuo), `País` (desplegable) y `Nivel de Venta` (botones `Venta Alta` / `Venta Baja`).
+* **Matriz Jerárquica (`Desempeño por País y Región`):** Tabla dinámica desplegable por país y región con 5 métricas clave (`Pedidos`, `Clientes Únicos`, `Ingresos` con barras de datos proporcionales y `Ganancia`).
+* **Estacionalidad (`Ingresos por Estación`):** Columnas agrupadas (`2024 vs. 2025`) ordenadas cronológicamente (`Verano → Otoño → Invierno → Primavera`).
+* **Rentabilidad por Línea (`Ingresos y Ganancia por Categoría de Producto`):** Contraste directo entre facturación y utilidad bruta en `Deportes`, `Electrónica`, `Hogar` y `Ropa`.
+
+![Análisis Detallado](assets/analisis_detallado.png)
+
+---
+
+## 📈 4. Indicadores Clave y Hallazgos (Modelo SCQA)
+
+### Resumen Cuantitativo (2024 vs. 2025)
+
+| Indicador / Dimensión | 2024 | 2025 | Acumulado Bienal | Variación YoY |
+| :--- | :---: | :---: | :---: | :---: |
+| **Ingresos Totales (USD)** | 2.863.384 | 2.668.610 | **5.531.994** | **-6,80 %** |
+| **Ganancia Bruta (USD)** | 1.005.811,62 | 935.937,71 | **1.941.749,33** | **-6,95 %** |
+| **Margen Bruto (%)** | 35,13 % | 35,07 % | **35,10 %** | **-0,06 pp** |
+| **Pedidos Totales** | 2.550 | 2.450 | **5.000** | **-3,92 %** |
+| **Unidades Vendidas** | 29.426 | 28.175 | **57.601** | **-4,25 %** |
+| **Clientes Únicos** | — | — | **3.821** | — |
+
+### Síntesis Ejecutiva (SCQA)
+
+* **Situación (S):** Entre 2024 y 2025, Andes Retail Group generó **USD 5,53 M** en ingresos y **USD 1,94 M** en ganancia bruta (**margen estable en 35,1 %**). Perú lidera el volumen regional (**39,02 %** del ingreso), el **Verano** concentra el **40,52 %** de la facturación y los segmentos **Premium** y **Estándar** aportan el **91,02 %** de las ventas.
+* **Complicación (C):** En 2025 los ingresos cayeron **-6,80 %** (-USD 194.774). El diagnóstico demuestra que la contracción está focalizada:
+  * **Estacionalidad y Ticket:** **Verano** retrocedió **-16,60 %** (en especial enero `-15,45 %` y diciembre `-17,97 %`), arrastrado por la caída en pedidos de **Venta Alta** ($\ge$ USD 1.000: **-9,06 %**) y en clientes **Premium (-14,04 %)**.
+  * **Plazas y Categorías:** **Perú Centro (-18,93 %)** y toda la macrozona **Sur** (`Perú Sur -13,29 %`, `Colombia Sur -13,27 %`, `Chile Sur -10,14 %`) concentraron las pérdidas, junto con **Electrónica (-11,28 %)** y **Ropa (-9,68 %)**. Como contrapeso positivo, crecieron **Hogar (+3,33 %)**, **Primavera (+6,28 %)**, el segmento **Económico (+5,89 %)** y las regiones **Norte** de Perú (`+2,04 %`) y Colombia (`+1,36 %`).
+* **Pregunta (Q):** ¿Dónde debe focalizar la empresa sus esfuerzos comerciales para recuperar volumen de facturación sin erosionar su margen operativo?
+* **Respuesta y Acciones (A):**
+  1. **Blindar la temporada alta (dic–feb):** Lanzar paquetes de compra cruzada e incentivos de ticket alto ($\ge$ USD 1.000) orientados a reactivar al segmento **Premium**.
+  2. **Intervención regional quirúrgica:** Auditar surtido y ejecución comercial en **Perú Centro** y las regiones **Sur**, replicando las prácticas operativas de **Perú Norte** y **Colombia Norte**.
+  3. **Rebalanceo de portafolio:** Apalancar la tracción de **Hogar** y **Primavera** mediante campañas combinadas para impulsar la recuperación de **Electrónica** y **Ropa**.
+
+---
+
+## 📁 5. Estructura del Repositorio
+
+```text
+├── assets/
+│   ├── overview_ejecutivo.png                                    # Captura Vista 1 del dashboard
+│   └── analisis_detallado.png                                    # Captura Vista 2 del dashboard
+├── data/
+│   └── Andes_Retail_Group_2024_2025.xlsx                         # Dataset transaccional (5.000 registros)
+├── proyecto9_alexander_ortiz.pbix                                # Archivo editable de Power BI Desktop
+├── S10 Proyecto_VersionEstudiante_Desempeno_Comercial.ipynb      # Documentación metodológica y narrativa SCQA
+└── README.md                                                     # Documentación ejecutiva del proyecto
